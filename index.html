@@ -56,7 +56,7 @@ input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:6p
 <body>
 <header>
   <h1>Reservasi Jadwal Pengiriman ke Gudang</h1>
-  <p>Pilih tanggal yang masih tersedia, isi nama PT dan jumlah SKU. Satu hari maksimal 9 supplier.</p>
+  <p>Pilih tanggal yang masih tersedia, isi nama PT dan jumlah SKU. Satu hari maksimal 30 supplier.</p>
 </header>
 <main>
   <section aria-label="Kalender">
@@ -105,7 +105,7 @@ input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:6p
 
 <script>
 // Ganti dengan URL Web App dari Google Apps Script (lihat panduan)
-const API_URL = "https://script.google.com/macros/s/AKfycbyRKcO6Efhtw9DAqLO5hMrMgeWf4hoOjwhf7g2Bja13LRuxTIbjPrUKVm51AXbSp3KSAw/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycby_Osz-WlN3JshWfZYQ0QX3Tv1oHYZ60hWUjRKHE0e2gRVB6EOfCfUZveTpYSOmKbO7zQ/exec";
 const CLOSED_DAYS = [0, 6]; // hari tidak menerima pengiriman: 0 = Minggu, 6 = Sabtu. Kosongkan [] jika buka setiap hari.
 const MAX_MONTHS_AHEAD = 3;
 
@@ -118,7 +118,7 @@ const now = new Date();
 const todayKey = key(now.getFullYear(), now.getMonth(), now.getDate());
 
 let view = new Date(now.getFullYear(), now.getMonth(), 1);
-let data = { max: 9, counts: {} };
+let data = { max: 30, counts: {} };
 let selected = null;
 let viewDate = todayKey; // tanggal yang daftar supplier-nya sedang ditampilkan
 
