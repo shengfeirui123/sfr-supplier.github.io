@@ -76,8 +76,7 @@ input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:6p
 
   <form id="form">
     <section>
-      <h2>(BATAS PENGIRIMAN MAKSIMAL DI JAM 15.00 SORE)</h2>
-      <h2>Data Pengiriman</h2> 
+      <h2>Data pengiriman</h2>
       <p class="chosen" id="chosen">Pilih tanggal di kalender.</p>
       <label for="pt">Nama PT</label>
       <input id="pt" required maxlength="80" autocomplete="organization">
@@ -106,7 +105,7 @@ input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:6p
 
 <script>
 // Ganti dengan URL Web App dari Google Apps Script (lihat panduan)
-const API_URL = "https://script.google.com/macros/s/AKfycby_Osz-WlN3JshWfZYQ0QX3Tv1oHYZ60hWUjRKHE0e2gRVB6EOfCfUZveTpYSOmKbO7zQ/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbyMl8ii0cDPhlqdrH4S_nYCYrKdz4sKdavQxUh6U2SKWUWticJ2zt1lVVF8MnY5K0tzqg/exec";
 const CLOSED_DAYS = [0, 6]; // hari tidak menerima pengiriman: 0 = Minggu, 6 = Sabtu. Kosongkan [] jika buka setiap hari.
 const MAX_MONTHS_AHEAD = 3;
 
@@ -152,7 +151,7 @@ function render() {
     b.type = "button"; b.className = "day";
     const n = document.createElement("b"); n.textContent = d;
     const s = document.createElement("small");
-    if (k < todayKey || CLOSED_DAYS.includes(dow)) { b.classList.add("off"); b.disabled = true; s.textContent = "tutup"; }
+    if (k < todayKey || CLOSED_DAYS.includes(dow) || (data.tutup && data.tutup[k])) { b.classList.add("off"); b.disabled = true; s.textContent = "tutup"; if (data.tutup && data.tutup[k]) b.title = data.tutup[k]; }
     else if (left <= 0) { b.classList.add("full"); b.disabled = true; s.textContent = "penuh"; }
     else s.textContent = `sisa ${left}`;
     if (k === selected) b.classList.add("sel");
@@ -178,6 +177,7 @@ function showNames() {
   const [y, m, d] = k.split("-").map(Number), dt = new Date(y, m - 1, d);
   const label = dt.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   if (k < todayKey) { $("vt").textContent = "Tanggal yang sudah lewat tidak ditampilkan."; return; }
+  if (data.tutup && data.tutup[k]) { $("vt").textContent = label + ": tutup (" + data.tutup[k] + "), tidak menerima pengiriman."; return; }
   if (CLOSED_DAYS.includes(dt.getDay())) { $("vt").textContent = label + ": hari tutup, tidak menerima pengiriman."; return; }
   if (!data.names) { $("vt").textContent = "Daftar supplier belum tersedia. Muat ulang halaman atau hubungi admin."; return; }
   const list = data.names[k] || [];
