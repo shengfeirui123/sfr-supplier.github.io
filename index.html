@@ -53,6 +53,16 @@ input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:6p
 #vl{margin:0;padding-left:24px}#vl li{padding:3px 0}
 </style>
 </head>
+  <script>
+document.querySelectorAll('input[type="date"]').forEach(el => {
+  el.addEventListener('change', () => {
+    if (el.value === '2027-01-05') {
+      alert('Tanggal 5 Januari 2027 libur, reservasi ditutup.');
+      el.value = '';
+    }
+  });
+});
+</script>
 <body>
 <header>
   <h1>Reservasi Jadwal Pengiriman ke Gudang</h1>
